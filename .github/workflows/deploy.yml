@@ -29,13 +29,14 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build and push app Docker image
-        uses: docker/build-push-action@v6
-        with:
-          context: .
-          push: true
-          tags: |
-            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest
-            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
+    uses: docker/build-push-action@v6
+    with:
+      context: ./app
+      file: ./app/Dockerfile
+      push: true
+      tags: |
+        ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest
+        ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
 
   deploy-to-oci:
     needs: build-and-push
