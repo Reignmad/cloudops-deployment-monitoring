@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CloudOps Deployment & Monitoring Platform</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1>CloudOps Deployment & Monitoring</h1>
+        <p class="subtitle">OCI Ubuntu VM • Docker Compose • Nginx • GHCR • Prometheus & Grafana</p>
+      </div>
+      <div id="health-badge" class="badge badge-checking">Checking Health...</div>
+    </header>
+
+    <section class="grid-cards">
+      <div class="card">
+        <span class="label">Container Hostname</span>
+        <strong id="hostname" class="value">—</strong>
+      </div>
+      <div class="card">
+        <span class="label">Environment & Version</span>
+        <strong id="env-version" class="value">—</strong>
+      </div>
+      <div class="card">
+        <span class="label">Process Uptime</span>
+        <strong id="uptime" class="value">—</strong>
+      </div>
+      <div class="card">
+        <span class="label">Memory (RSS / Heap)</span>
+        <strong id="memory" class="value">—</strong>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Telemetry & Traffic Generator</h2>
+        <div class="actions">
+          <button id="refresh-btn" class="btn btn-secondary">Refresh Status</button>
+          <button id="load-btn" class="btn btn-warning">Simulate Latency (300ms)</button>
+          <a href="/metrics" target="_blank" class="btn btn-outline">View /metrics</a>
+        </div>
+      </div>
+      <p id="action-feedback" class="feedback">Ready to emit Prometheus metrics.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Deployment Checklist & Service Records</h2>
+      <form id="task-form" class="task-form">
+        <input
+          type="text"
+          id="task-input"
+          placeholder="Add deployment task or verification check..."
+          required
+        />
+        <select id="env-select">
+          <option value="Production">Production</option>
+          <option value="Staging">Staging</option>
+        </select>
+        <button type="submit" class="btn btn-primary">Add Record</button>
+      </form>
+      <ul id="task-list" class="task-list"></ul>
+    </section>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
