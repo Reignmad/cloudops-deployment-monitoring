@@ -1,9 +1,10 @@
-name: Build, Push to GHCR, and Deploy to OCI
+name: Build and Deploy CloudOps Platform
 
 on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 env:
   REGISTRY: ghcr.io
@@ -27,22 +28,14 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Extract Docker metadata
-        id: meta
-        uses: docker/metadata-action@v5
-        with:
-          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
-          tags: |
-            type=raw,value=latest
-            type=sha,prefix=sha-
-
-      - name: Build and push container image
+      - name: Build and push app Docker image
         uses: docker/build-push-action@v6
         with:
-          context: ./app
+          context: .
           push: true
-          tags: ${{ steps.meta.outputs.tags }}
-          labels: ${{ steps.meta.outputs.labels }}
+          tags: |
+            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest
+            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
 
   deploy-to-oci:
     needs: build-and-push
@@ -59,6 +52,7 @@ jobs:
             set -e
             REPO_DIR="$HOME/cloudops-platform"
             IMAGE_TAG="ghcr.io/${{ env.IMAGE_NAME }}:latest"
+            IMAGE_TAG=$(echo "$IMAGE_TAG" | tr '[:upper:]' '[:lower:]')
 
             if [ ! -d "$REPO_DIR/.git" ]; then
               git clone https://github.com/${{ github.repository }}.git "$REPO_DIR"
